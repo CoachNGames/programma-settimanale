@@ -1,2 +1,2 @@
 2026-10-25 2026-11-01   # ferie di Boris: niente storia automatica, si riparte lunedì 2 novembre
-2026-11-30 2026-12-10   # vacanza: niente storia automatica, si riparte venerdì 11 dicembre
+2026-11-30 2099-12-31   # pausa chiesta da Boris il 30/11 (almeno fino a giovedì 10/12): si riparte quando lo dice lui
