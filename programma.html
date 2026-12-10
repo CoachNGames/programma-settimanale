@@ -421,6 +421,9 @@ function build(){
   // righe
   var rowsBox = stage.querySelector("#rows"), t = START, rr = rng(7), grps = {}, npast = 0;
   if(SPECIALE){
+    // titolo in alto per la storia speciale
+    stage.querySelector(".title .w").textContent="OGGI IN";
+    stage.querySelector(".title .g").textContent="LIVE";
     SPECIALE.forEach(function(o,i){
       if(o.k==="hr"){
         var h=document.createElement("div"); h.className="hr"; h.style.top=o.y+"px";
