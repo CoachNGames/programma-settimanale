@@ -384,14 +384,14 @@ function speciale(txt){
   if(!righe.length) return null;
   var out=[], sez=0;
   righe.forEach(function(l,i){
-    if(i===0){ out.push({t:l.toUpperCase(),k:"title",fs:150,h:170}); return; }
-    if(/^-{3,}$/.test(l)){ sez++; out.push({k:"hr",h:58}); return; }
-    if(/^h\s*\d/i.test(l)){ out.push({t:l.toUpperCase(),k:"time",fs:sez?52:72,h:sez?66:92}); return; }
-    if(sez===0) out.push({t:l,k:"big",fs:66,h:84});
-    else if(sez===1) out.push({t:l,k:"mid",fs:50,h:64});
-    else out.push({t:l,k:"small",fs:42,h:56});
+    if(i===0){ out.push({t:l.toUpperCase(),k:"title",fs:128,h:150}); return; }
+    if(/^-{3,}$/.test(l)){ sez++; out.push({k:"hr",h:60}); return; }
+    if(/^h\s*\d/i.test(l)){ out.push({t:l.toUpperCase(),k:"time",fs:sez?80:118,h:sez?96:136}); return; }
+    if(sez===0) out.push({t:l,k:"big",fs:84,h:100});
+    else if(sez===1) out.push({t:l,k:"big",fs:70,h:86});
+    else out.push({t:l,k:"mid",fs:62,h:78});
   });
-  var tot=out.reduce(function(s,o){return s+o.h;},0), TOP=380, BOTTOM=1430;
+  var tot=out.reduce(function(s,o){return s+o.h;},0), TOP=376, BOTTOM=1434;
   var sc=Math.min(1,(BOTTOM-TOP)/tot), y=TOP+((BOTTOM-TOP)-tot*sc)/2;
   out.forEach(function(o){ o.fs=o.fs?Math.round(o.fs*sc):0; o.y=y+o.h*sc/2; y+=o.h*sc; });
   return out;
@@ -434,7 +434,7 @@ function build(){
       var gp=(9+rr()*10).toFixed(1), gd=(t+3+rr()*8).toFixed(1);
       el.innerHTML='<span class="crt" style="animation-delay:'+t.toFixed(2)+'s"><span class="gl" style="--gp:'+gp+'s;--gd:'+gd+'s"></span></span>';
       el.querySelector(".gl").textContent=o.t;
-      if(o.k==="title"){
+      if(o.k==="title" && /^(LUNED|MARTED|MERCOLED|GIOVED|VENERD|SABATO|DOMENICA)/.test(o.t)){
         var gl=el.querySelector(".gl"), a1=document.createElement("span"), a2=document.createElement("span");
         a1.className=a2.className="arrow"; a1.textContent="▶"; a2.textContent="◀";
         gl.insertBefore(a1,gl.firstChild); gl.appendChild(a2);
@@ -444,7 +444,7 @@ function build(){
     var fitS=function(){
       rowsBox.querySelectorAll(".line").forEach(function(el){
         var sp=el.querySelector(".gl"), f=parseFloat(el.style.fontSize), top=parseFloat(el.style.top)+f/2;
-        while(sp.offsetWidth>760 && f>16){ f-=1; el.style.fontSize=f+"px"; el.style.top=(top-f/2)+"px"; }
+        while(sp.offsetWidth>800 && f>16){ f-=1; el.style.fontSize=f+"px"; el.style.top=(top-f/2)+"px"; }
       });
       window.__pronto=true;
     };

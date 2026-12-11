@@ -1,12 +1,13 @@
 # STORIA SPECIALE — esce al posto del programma nel giorno indicato in DATA
 # prima riga = titolo grande; "---" = separatore; righe che iniziano con "H" = orario
-DATA: 2026-12-11
-Venerdì
+DATA: da-confermare   (scrivi qui la data AAAA-MM-GG del giorno in cui deve uscire)
 GOTY Reaction
 H 14.00
 ---
 e Mega unboxing
-degli acquisti in Giappone
+degli acquisti
+in Giappone
 ---
 poi, se ci va,
-si gioca a Final Fantasy
+si gioca a
+Final Fantasy

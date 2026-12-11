@@ -12,6 +12,19 @@ SCALA = float(os.environ.get("SCALA", "2"))  # 2 = supersampling per più defini
 QUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(QUI, "out")
 FRAMES = os.path.join(OUT, "frames")
+def speciale_di_oggi():
+    """Testo di speciale.txt se la sua riga DATA: è la data di oggi (Roma), altrimenti None."""
+    f = os.path.join(QUI, "speciale.txt")
+    if os.environ.get("SPECIALE") == "0" or not os.path.exists(f):
+        return None
+    txt = open(f, encoding="utf-8").read()
+    oggi = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d")
+    for r in txt.splitlines():
+        if r.strip().upper().startswith("DATA:") and r.split(":", 1)[1].strip() == oggi:
+            return txt
+    return None
+
+
 GIORNI = ["", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
 
 
@@ -24,6 +37,10 @@ async def main(oggi):
         pg = await br.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=SCALA)
         txt = open(os.path.join(QUI, "programma.txt"), encoding="utf-8").read()
         await pg.add_init_script("window.PROGRAMMA_TXT = " + json.dumps(txt) + ";")
+        sp = speciale_di_oggi()
+        if sp:
+            print("Storia speciale di oggi (speciale.txt)")
+            await pg.add_init_script("window.SPECIALE_TXT = " + json.dumps(sp) + ";")
         await pg.goto(url)
         await pg.wait_for_function("window.__pronto === true", timeout=15000)
         await pg.wait_for_timeout(300)
@@ -50,6 +67,24 @@ async def main(oggi):
     shutil.rmtree(FRAMES)
 
     # testo per Telegram
+    if sp:
+        righe_sp = [r.strip() for r in sp.splitlines()
+                    if r.strip() and not r.strip().startswith("#") and not r.strip().upper().startswith("DATA:")]
+        parti, cur = [], []
+        for r in righe_sp:
+            if r.startswith("---"):
+                parti.append(" ".join(cur)); cur = []
+            else:
+                cur.append(r)
+        parti.append(" ".join(cur))
+        testo = "🔴 <b>Oggi in live</b>\n🎮 " + parti[0]
+        for x in parti[1:]:
+            testo += "\n➕ " + x
+        with open(os.path.join(OUT, "info.json"), "w") as f:
+            json.dump({"oggi": oggi, "giorno": GIORNI[oggi], "testo": testo, "speciale": True}, f, ensure_ascii=False)
+        print("Video pronto:", video, f"({os.path.getsize(video) // 1024} KB)")
+        print(testo)
+        return
     gruppi = sorted({r[3] for r in righe})
     gruppo = oggi if oggi in gruppi else (6 if oggi == 7 and 6 in gruppi else None)
     blocco = [r[0] for r in righe if r[3] == gruppo and r[2] == "i"]
