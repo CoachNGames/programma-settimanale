@@ -6,10 +6,9 @@
 # - le righe che iniziano con # sono note e non compaiono
 # Dopo il salvataggio, dalla mattina dopo la storia usa il programma nuovo.
 
-LUNEDÌ | Final Fantasy Resonance / Zelda Ocarina of time | H 15 - 19
-MARTEDÌ | Avengers Doomsday | 
-MERCOLEDÌ | #NoSave Retrogaming | Spyro 2 | Test giochi giappone | Ocarina of Time | H 14.30 - 19
-GIOVEDÌ | Pausa | 
-VENERDÌ | Zelda ocarina of time 15 - 19 
-SABATO | Pausa 
-DOMENICA | Pausa
+LUNEDÌ | Zelda Ocarina of Time | H 15 - 20
+MARTEDÌ | Zelda Direct | H 15
+MERCOLEDÌ | Astro Bot | DLC di Natale | H 14 - 19
+GIOVEDÌ | Guardatevi Nightmare Before Christmas
+VENERDÌ | Pausa
+SABATO - DOMENICA | Pausa
