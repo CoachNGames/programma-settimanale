@@ -2,7 +2,7 @@
 # prima riga = titolo grande; "---" = separatore; righe che iniziano con "H" = orario
 # "! testo" = scritta gigante oro; "~ testo" = grande con sfumatura neon
 # facoltative: TITOLO: bianco | sfumato (barra in alto) — EFFETTO: neve — TELEGRAM: testo del messaggio
-DATA: da-confermare
+DATA: 2026-12-25
 TITOLO: 25 | DICEMBRE
 EFFETTO: neve
 TELEGRAM: 🎄 <b>Buon Natale a tutti!</b> ❄️
