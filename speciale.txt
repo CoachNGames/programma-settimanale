@@ -1,13 +1,11 @@
-# STORIA SPECIALE — esce al posto del programma nel giorno indicato in DATA
+# STORIA SPECIALE — esce al posto del programma nel giorno indicato in DATA (AAAA-MM-GG)
 # prima riga = titolo grande; "---" = separatore; righe che iniziano con "H" = orario
-DATA: 2026-12-11
-GOTY Reaction
-H 14.00
----
-e Mega unboxing
-degli acquisti
-in Giappone
----
-poi, se ci va,
-si gioca a
-Final Fantasy
+# "! testo" = scritta gigante oro; "~ testo" = grande con sfumatura neon
+# facoltative: TITOLO: bianco | sfumato (barra in alto) — EFFETTO: neve — TELEGRAM: testo del messaggio
+DATA: da-confermare
+TITOLO: 25 | DICEMBRE
+EFFETTO: neve
+TELEGRAM: 🎄 <b>Buon Natale a tutti!</b> ❄️
+! Buon
+! Natale
+~ a tutti

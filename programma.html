@@ -216,6 +216,28 @@ body{display:flex;align-items:center;justify-content:center}
 .sp-small{font-family:"Exo2";font-weight:600;color:#c9c3ff;font-style:italic;text-shadow:0 0 10px rgba(169,112,255,.45)}
 .sp-title .arrow{font-size:.42em;margin:0 26px;opacity:1;animation:blink 1s steps(1,end) 4s infinite}
 
+.sp-huge{font-family:"Saira C";font-weight:800;color:var(--gold);letter-spacing:2px;
+  text-shadow:0 0 26px rgba(255,190,0,.6),0 0 3px #fff}
+.sp-huge .gl{animation-name:glitchT}
+.sp-grad{font-family:"Saira C";font-weight:800;letter-spacing:2px}
+.sp-grad .gl{animation-name:glitchT;background:linear-gradient(90deg,#16f0ff 0%,#2fa0ff 35%,#6b5bff 60%,#c04bff 80%,#ff4fd8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-grad .crt{filter:drop-shadow(0 0 12px rgba(80,140,255,.6))}
+
+/* ====== neve glitch (speciale.txt → EFFETTO: neve) ====== */
+.snow{position:absolute;left:0;right:0;top:0;height:1536px;pointer-events:none;animation:snowTear 4.7s steps(1,end) 2.2s infinite}
+.snow.front{animation-duration:6.1s;animation-delay:3.4s}
+@keyframes snowTear{0%{transform:translateX(-22px) skewX(-7deg)}1.5%{transform:translateX(16px) skewX(4deg)}3%{transform:translateX(-7px)}4.5%{transform:none}100%{transform:none}}
+.fl{position:absolute;top:0;animation:snowFall var(--d) linear var(--dl) infinite}
+@keyframes snowFall{from{transform:translateY(-200px)}to{transform:translateY(1740px)}}
+.fl i{display:block;position:relative;animation:snowSway var(--sw) steps(9,end) var(--dl) infinite alternate}
+@keyframes snowSway{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.fl b{display:block;position:absolute;left:0;top:0;width:var(--s);height:calc(var(--s)*7/11);background-size:100% 100%;image-rendering:pixelated}
+.fl .n{animation:snowN var(--g) steps(1,end) var(--gl) infinite}
+.fl .x{animation:snowX var(--g) steps(1,end) var(--gl) infinite}
+@keyframes snowN{0%{opacity:0}7%{opacity:1}100%{opacity:1}}
+@keyframes snowX{0%{opacity:1;transform:translateX(-14px)}2%{transform:translateX(12px) scaleX(1.7)}4%{transform:translateX(-5px) scaleY(.4)}5.5%{transform:translateX(6px)}7%{opacity:0;transform:none}100%{opacity:0}}
+
 /* ====== effetti schermo ====== */
 .scan{position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
@@ -380,10 +402,13 @@ var H = STORY?1820:1536;
 /* storia speciale: righe da window.SPECIALE_TXT (prima riga = titolo grande,
    "---" = separatore, righe "H ..." = orario; dopo il primo separatore le righe sono medie, dopo il secondo piccole) */
 function speciale(txt){
-  var righe=txt.split(/\r?\n/).map(function(l){return l.trim();}).filter(function(l){return l && l[0]!=="#" && !/^DATA\s*:/i.test(l);});
+  var righe=txt.split(/\r?\n/).map(function(l){return l.trim();}).filter(function(l){return l && l[0]!=="#" && !/^(DATA|TITOLO|EFFETTO|TELEGRAM)\s*:/i.test(l);});
   if(!righe.length) return null;
   var out=[], sez=0;
   righe.forEach(function(l,i){
+    // "! testo" = scritta gigante oro, "~ testo" = grande con sfumatura neon
+    if(l[0]==="!"){ out.push({t:l.slice(1).trim().toUpperCase(),k:"huge",fs:300,h:290}); return; }
+    if(l[0]==="~"){ out.push({t:l.slice(1).trim().toUpperCase(),k:"grad",fs:210,h:230}); return; }
     if(i===0){ out.push({t:l.toUpperCase(),k:"title",fs:128,h:150}); return; }
     if(/^-{3,}$/.test(l)){ sez++; out.push({k:"hr",h:60}); return; }
     if(/^h\s*\d/i.test(l)){ out.push({t:l.toUpperCase(),k:"time",fs:sez?80:118,h:sez?96:136}); return; }
@@ -398,6 +423,40 @@ function speciale(txt){
 }
 var SPECIALE = window.SPECIALE_TXT ? speciale(window.SPECIALE_TXT) : null;
 if(SPECIALE){ WEEKEND=false; }
+
+/* chiavi facoltative di speciale.txt: TITOLO: bianco | sfumato   EFFETTO: neve */
+function chiaveSp(k){ var m=(window.SPECIALE_TXT||"").match(new RegExp("^\\s*"+k+"\\s*:\\s*(.+)$","im")); return m?m[1].trim():""; }
+
+/* neve glitch: fiocchi a pixel con sdoppiamento RGB, solo animazioni CSS (il video va fotogramma per fotogramma) */
+var FIOCCHI=[
+  ["...#...",".#.#.#.","..###..","#######","..###..",".#.#.#.","...#..."],
+  ["#..#..#",".#.#.#.","..#.#..","##.#.##","..#.#..",".#.#.#.","#..#..#"],
+  [".......","...#...","...#...",".#####.","...#...","...#...","......."],
+  [".......",".......","..##...","..##...",".......",".......","......."]];
+function fioccoImg(p,d){
+  var c=document.createElement("canvas"); c.width=11*4; c.height=7*4; var x=c.getContext("2d");
+  [["rgba(255,0,90,.85)",-d],["rgba(0,240,255,.85)",d],["#fff",0]].forEach(function(q){
+    x.fillStyle=q[0];
+    p.forEach(function(r,j){ for(var i=0;i<7;i++) if(r[i]==="#") x.fillRect((i+2)*4+q[1],j*4,4,4); });
+  });
+  return "url("+c.toDataURL()+")";
+}
+function neve(stage){
+  var N=FIOCCHI.map(function(p){return fioccoImg(p,1);}), X=FIOCCHI.map(function(p){return fioccoImg(p,7);}), r=rng(2512);
+  [["back",85,20,52],["front",16,60,96]].forEach(function(L){
+    var box=document.createElement("div"); box.className="snow "+L[0];
+    for(var n=0;n<L[1];n++){
+      var q=r(), s=Math.round(L[2]+q*q*(L[3]-L[2])), d=(L[0]==="front"?5.5:12-6*q)+r()*2, k=s<30?(r()<.5?3:2):(r()<.5?0:1);
+      var e=document.createElement("div"); e.className="fl";
+      e.style.cssText="left:"+Math.round((n+r())/L[1]*1060-40)+"px;opacity:"+(L[0]==="front"?.75:.55+.4*q).toFixed(2)+
+        ";--s:"+s+"px;--d:"+d.toFixed(2)+"s;--dl:-"+(r()*d).toFixed(2)+"s;--sw:"+(1.6+r()*2).toFixed(2)+"s;--g:"+(2.2+r()*4).toFixed(2)+"s;--gl:-"+(r()*6).toFixed(2)+"s";
+      e.innerHTML='<i><b class="n"></b><b class="x"></b></i>';
+      e.querySelector(".n").style.backgroundImage=N[k]; e.querySelector(".x").style.backgroundImage=X[k];
+      box.appendChild(e);
+    }
+    stage.insertBefore(box, L[0]==="back"?stage.querySelector("#rows"):stage.querySelector(".retrace"));
+  });
+}
 
 function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}}
 
@@ -422,8 +481,10 @@ function build(){
   var rowsBox = stage.querySelector("#rows"), t = START, rr = rng(7), grps = {}, npast = 0;
   if(SPECIALE){
     // titolo in alto per la storia speciale
-    stage.querySelector(".title .w").textContent="OGGI IN";
-    stage.querySelector(".title .g").textContent="LIVE";
+    var tt=(chiaveSp("TITOLO")||"OGGI IN | LIVE").split("|");
+    stage.querySelector(".title .w").textContent=tt[0].trim();
+    stage.querySelector(".title .g").textContent=(tt[1]||"").trim();
+    if(/neve/i.test(chiaveSp("EFFETTO"))) neve(stage);
     SPECIALE.forEach(function(o,i){
       if(o.k==="hr"){
         var h=document.createElement("div"); h.className="hr"; h.style.top=o.y+"px";

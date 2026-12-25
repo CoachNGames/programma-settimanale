@@ -69,7 +69,7 @@ async def main(oggi):
     # testo per Telegram
     if sp:
         righe_sp = [r.strip() for r in sp.splitlines()
-                    if r.strip() and not r.strip().startswith("#") and not r.strip().upper().startswith("DATA:")]
+                    if r.strip() and not r.strip().startswith("#") and not r.strip().upper().startswith(("DATA:", "TITOLO:", "EFFETTO:", "TELEGRAM:"))]
         parti, cur = [], []
         for r in righe_sp:
             if r.startswith("---"):
@@ -80,6 +80,9 @@ async def main(oggi):
         testo = "🔴 <b>Oggi in live</b>\n🎮 " + parti[0]
         for x in parti[1:]:
             testo += "\n➕ " + x
+        for r in sp.splitlines():  # TELEGRAM: testo scelto a mano
+            if r.strip().upper().startswith("TELEGRAM:"):
+                testo = r.split(":", 1)[1].strip()
         with open(os.path.join(OUT, "info.json"), "w") as f:
             json.dump({"oggi": oggi, "giorno": GIORNI[oggi], "testo": testo, "speciale": True}, f, ensure_ascii=False)
         print("Video pronto:", video, f"({os.path.getsize(video) // 1024} KB)")
