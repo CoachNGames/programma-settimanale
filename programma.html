@@ -441,13 +441,23 @@ function zucchero(stage){
     b[0].querySelectorAll(".glow,.dots,.base").forEach(function(e){e.remove();});
     b[0].querySelector(".halo").setAttribute("stroke","#ff1c3c");
     var g=document.createElementNS(NS,"g"); g.setAttribute("class","candyGlow");
-    for(var i=0;i<7;i++) ["w","r"].forEach(function(c){
-      var k=(i-3)*2, r=document.createElementNS(NS,"rect");
-      var a={x:b[1]-k,y:b[2]-k,width:b[3]+2*k,height:b[4]+2*k,rx:b[5]+k,pathLength:b[6],"class":"candy "+c};
-      for(var n in a) r.setAttribute(n,a[n]);
-      r.style.cssText="--o:"+(i*.055).toFixed(3)+";--dir:"+b[7]+";--cp:.55s";
-      g.appendChild(r);
-    });
+    // ogni lato e ogni angolo è un tratto a sé, misurato sulla linea centrale: così l'inclinazione resta uguale ovunque
+    var x=b[1],y=b[2],w=b[3],h=b[4],r=b[5], arc=Math.PI*r/2, per=2*(w+h-4*r)+4*arc, u=b[6]/per;
+    for(var i=0;i<7;i++){
+      var k=(i-3)*2, R=r+k, L=x-k, T=y-k, D=x+w+k, B=y+h+k, A="A"+R+" "+R+" 0 0 1 ", pos=0;
+      [["M"+(x+r)+" "+T+"H"+(x+w-r),w-2*r],["M"+(x+w-r)+" "+T+A+D+" "+(y+r),arc],
+       ["M"+D+" "+(y+r)+"V"+(y+h-r),h-2*r],["M"+D+" "+(y+h-r)+A+(x+w-r)+" "+B,arc],
+       ["M"+(x+w-r)+" "+B+"H"+(x+r),w-2*r],["M"+(x+r)+" "+B+A+L+" "+(y+h-r),arc],
+       ["M"+L+" "+(y+h-r)+"V"+(y+r),h-2*r],["M"+L+" "+(y+r)+A+(x+r)+" "+T,arc]].forEach(function(t){
+        ["w","r"].forEach(function(c){
+          var e=document.createElementNS(NS,"path");
+          e.setAttribute("d",t[0]); e.setAttribute("pathLength",t[1]*u); e.setAttribute("class","candy "+c);
+          e.style.cssText="--o:"+(pos*u+i*.06).toFixed(4)+";--dir:"+b[7]+";--cp:.55s";
+          g.appendChild(e);
+        });
+        pos+=t[1];
+      });
+    }
     b[0].appendChild(g);
   });
 }
