@@ -1,10 +1,11 @@
 # STORIA SPECIALE — esce al posto del programma nel giorno indicato in DATA (AAAA-MM-GG)
 # prima riga = titolo grande; "---" = separatore; righe che iniziano con "H" = orario
 # "! testo" = scritta gigante oro; "~ testo" = grande con sfumatura neon
-# facoltative: TITOLO: bianco | sfumato (barra in alto) — EFFETTO: neve — TELEGRAM: testo del messaggio
-DATA: 2026-12-25
+# facoltative: TITOLO: bianco | sfumato (barra in alto) — EFFETTO: neve — NEON: zucchero — TELEGRAM: testo del messaggio
+DATA: da-confermare
 TITOLO: 25 | DICEMBRE
 EFFETTO: neve
+NEON: zucchero
 TELEGRAM: 🎄 <b>Buon Natale a tutti!</b> ❄️
 ! Buon
 ! Natale

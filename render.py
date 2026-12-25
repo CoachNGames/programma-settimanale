@@ -69,7 +69,7 @@ async def main(oggi):
     # testo per Telegram
     if sp:
         righe_sp = [r.strip() for r in sp.splitlines()
-                    if r.strip() and not r.strip().startswith("#") and not r.strip().upper().startswith(("DATA:", "TITOLO:", "EFFETTO:", "TELEGRAM:"))]
+                    if r.strip() and not r.strip().startswith("#") and not r.strip().upper().startswith(("DATA:", "TITOLO:", "EFFETTO:", "NEON:", "TELEGRAM:"))]
         parti, cur = [], []
         for r in righe_sp:
             if r.startswith("---"):
