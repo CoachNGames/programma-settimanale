@@ -6,9 +6,9 @@
 # - le righe che iniziano con # sono note e non compaiono
 # Dopo il salvataggio, dalla mattina dopo la storia usa il programma nuovo.
 
-LUNEDÌ | Zelda Ocarina of Time | H 15 - 20
-MARTEDÌ | Zelda Direct | H 15
-MERCOLEDÌ | Astro Bot | DLC di Natale | H 14 - 19
-GIOVEDÌ | Guardatevi Nightmare Before Christmas
+LUNEDÌ | Phantom Blade 0 | H 14 - 18
+MARTEDÌ | Platino FF Reaonance ultimi boss extra | H 14
+MERCOLEDÌ | Spyro the dragon 2  | H 14 - 19
+GIOVEDÌ | Gioco a Sorpresa h 14... pre cenone 
 VENERDÌ | Pausa
 SABATO - DOMENICA | Pausa
